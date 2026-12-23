@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>ResolveIT - IT Incident System</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <header>
+        <b>✦ ResolveIT - IT Incident System</b>
+        <span id="topUser"></span>
+    </header>
+
+    <!-- ================= PAGE 1 : LOGIN ================= -->
+
+    <div id="pageLogin" class="card login-card">
+
+        <span class="step">STEP 1 / 3 - LOGIN</span>
+
+        <h2>Welcome Back 👋</h2>
+
+        <p class="sub">Please login to continue</p>
+
+        <label>Email Address</label>
+        <input id="lEmail" placeholder="Enter your email address">
+
+        <label>Password</label>
+        <input id="lPass" type="password" placeholder="Enter your password">
+
+        <button onclick="login()">Login → Next Page</button>
+
+        <p class="link" onclick="showReg()">
+            New Employee? Register Here →
+        </p>
+
+        <p id="loginMsg" class="err"></p>
+
+        <div class="demoBox">
+            <b>Demo Login:</b><br>
+            Email: admin@gmail.com<br>
+            Password: 1234
+        </div>
+
+    </div>
+
+    <!-- ================= REGISTER ================= -->
+
+    <div id="pageReg" class="card login-card hidden">
+
+        <span class="step">REGISTER</span>
+
+        <h2>Employee Registration</h2>
+
+        <label>Full Name</label>
+        <input id="rName" placeholder="Enter your full name">
+
+        <label>Email Address</label>
+        <input id="rEmail" placeholder="Enter your email address">
+
+        <label>Password</label>
+        <input id="rPass" type="password" placeholder="Create a password">
+
+        <label>Select Role</label>
+
+        <select id="rRole">
+            <option value="employee">Employee</option>
+            <option value="admin">Admin</option>
+        </select>
+
+        <button onclick="register()">Register → Go to Login</button>
+
+        <p class="link" onclick="showLogin()">← Back to Login</p>
+
+        <p id="regMsg" class="ok"></p>
+
+    </div>
+
+    <!-- ================= MAIN ================= -->
+
+    <div id="pageMain" class="hidden">
+
+        <div class="tabs">
+
+            <button id="tabCreate" class="active" onclick="showPage('create')">
+                📝 1. Create Ticket
+            </button>
+
+            <button id="tabDash" onclick="showPage('dash')">
+                📊 2. Dashboard & Tickets
+            </button>
+
+        </div>
+
+        <!-- PAGE 2 : CREATE TICKET -->
+
+        <div id="viewCreate" class="card">
+
+            <span class="step">STEP 2 / 3 - CREATE TICKET</span>
+
+            <h2>New IT Incident Ticket</h2>
+
+            <label>Ticket Title</label>
+            <input id="title" placeholder="E.g. Laptop is not turning on">
+
+            <label>Category</label>
+            <select id="category">
+                <option>Hardware</option>
+                <option>Software</option>
+                <option>Network</option>
+                <option>Security</option>
+                <option>Other</option>
+            </select>
+
+            <label>Priority</label>
+            <select id="priority">
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+                <option>Critical</option>
+            </select>
+
+            <label>Assigned Team</label>
+            <select id="team">
+                <option>IT Support</option>
+                <option>Network Team</option>
+                <option>Security Team</option>
+                <option>Hardware Team</option>
+            </select>
+
+            <label>Assign To</label>
+            <input id="assigned" placeholder="E.g. Ramesh">
+
+            <label>Deadline</label>
+            <input id="deadline" type="date">
+
+            <label>Description</label>
+            <textarea id="desc" rows="3" placeholder="Describe the issue in detail..."></textarea>
+
+            <button onclick="createTicket()">Submit Ticket → Go to Dashboard</button>
+
+        </div>
+
+        <!-- PAGE 3 : DASHBOARD -->
+
+        <div id="viewDash" class="card hidden">
+
+            <span class="step">STEP 3 / 3 - DASHBOARD</span>
+
+            <h2>Dashboard - All Tickets Overview</h2>
+
+            <div class="stats">
+                <div class="stat">Total Tickets<span id="sTotal">0</span></div>
+                <div class="stat red-top">Open<span id="sOpen" class="red-txt">0</span></div>
+                <div class="stat orange-top">In Progress<span id="sProg" class="orange-txt">0</span></div>
+                <div class="stat green-top">Resolved<span id="sRes" class="green-txt">0</span></div>
+                <div class="stat">Closed<span id="sClosed">0</span></div>
+                <div class="stat red-top">Escalated ⚠️<span id="sEsc" class="red-txt">0</span></div>
+            </div>
+
+            <label>Search by Title</label>
+            <input id="searchBox" placeholder="Search tickets..." oninput="loadTickets()">
+
+            <div class="flex2">
+
+                <div style="flex:1">
+                    <label>Filter by Status</label>
+                    <select id="fStatus" onchange="loadTickets()">
+                        <option value="">All Status</option>
+                        <option>Open</option>
+                        <option>In Progress</option>
+                        <option>Resolved</option>
+                        <option>Closed</option>
+                    </select>
+                </div>
+
+                <div style="flex:1">
+                    <label>Filter by Priority</label>
+                    <select id="fPriority" onchange="loadTickets()">
+                        <option value="">All Priority</option>
+                        <option>Low</option>
+                        <option>Medium</option>
+                        <option>High</option>
+                        <option>Critical</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="flex2">
+                <button class="btnYellow" onclick="window.print()">🖨️ Generate Report (PDF)</button>
+                <button class="btnRed" onclick="logout()">Logout</button>
+            </div>
+
+            <h3>All Tickets List</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title / Details</th>
+                        <th>Priority</th>
+                        <th>Team / Assigned</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="list"></tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

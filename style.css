@@ -1,0 +1,205 @@
+/* ===== 1. BODY & HEADER ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial;
+    background: #FFF7ED;
+    margin: 0;
+    color: #1e293b;
+}
+
+header {
+    background: #0F766E;
+    color: white;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ===== 2. CARD & INPUTS ===== */
+
+.card {
+    background: white;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px #0001;
+    margin: 18px auto;
+    max-width: 900px;
+}
+
+.login-card {
+    max-width: 420px;
+    margin-top: 50px;
+}
+
+label {
+    font-weight: 700;
+    font-size: 13px;
+    color: #0F766E;
+    display: block;
+    margin-top: 14px;
+    margin-bottom: 4px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1.5px solid #E7C9A5;
+    border-radius: 10px;
+    background: #FFFBF5;
+    font-size: 15px;
+}
+
+/* ===== 3. BUTTONS ===== */
+
+button {
+    background: #0F766E;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+    width: 100%;
+    margin-top: 16px;
+}
+
+button:hover {
+    background: #0D5C56;
+}
+
+.btnYellow {
+    background: #F59E0B;
+}
+
+.btnRed {
+    background: #DC2626;
+}
+
+.btnSmall {
+    width: auto;
+    padding: 7px 12px;
+    font-size: 13px;
+    margin: 2px;
+}
+
+/* ===== 4. DASHBOARD ===== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.stat {
+    background: white;
+    padding: 18px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 4px 15px #0001;
+    border-top: 5px solid #0F766E;
+}
+
+.stat span {
+    font-size: 28px;
+    font-weight: 800;
+    display: block;
+}
+
+/* ===== 5. TABLE & BADGES ===== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #0F766E;
+    color: white;
+    padding: 10px;
+    text-align: left;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.High, .Critical {
+    background: #DC2626;
+}
+
+.Medium {
+    background: #F59E0B;
+}
+
+.Low {
+    background: #16A34A;
+}
+
+/* ===== 6. HELPERS ===== */
+
+.hidden {
+    display: none;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 15px;
+}
+
+.tabs button {
+    width: auto;
+    background: #E7E5E4;
+    color: #444;
+}
+
+.tabs button.active {
+    background: #0F766E;
+    color: white;
+}
+
+.link {
+    color: #0F766E;
+    text-align: center;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.step {
+    font-size: 12px;
+    background: #FEF3C7;
+    color: #92400E;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.sub { color: #666; margin: 4px 0; }
+.err { color: red; text-align: center; }
+.ok { color: green; text-align: center; }
+.demoBox { background: #FFF7ED; padding: 10px; border-radius: 10px; font-size: 13px; margin-top: 10px; }
+.flex2 { display: flex; gap: 10px; }
+.red-top { border-color: #DC2626; }
+.orange-top { border-color: #F59E0B; }
+.green-top { border-color: #16A34A; }
+.red-txt { color: #DC2626; }
+.orange-txt { color: #F59E0B; }
+.green-txt { color: #16A34A; }
